@@ -7,41 +7,15 @@
     <title>Boeken & Beschikbaarheid — Boszicht Durbuy</title>
     <meta name="description" content="Bekijk de beschikbaarheid van vakantiehuisje Boszicht in Durbuy en reserveer eenvoudig via ons boekingsformulier.">
 
-    <link rel="shortcut icon" type="image/png" href="assets/logo/favicon.png">
+    <link rel="shortcut icon" type="image/png" href="assets/logo/icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Rufina:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="assets/images/selectie/VooraanzichtWP.webp" fetchpriority="high">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"></noscript>
     <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <style>
-        .flatpickr-calendar,
-        .flatpickr-calendar *,
-        .flatpickr-calendar *::before,
-        .flatpickr-calendar *::after {
-        box-sizing: border-box;
-}
-        /* ── Flatpickr kalender: clean groen thema ── */
-        .flatpickr-calendar { border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.15); border: none; font-family: var(--font-sans,'Poppins',sans-serif); overflow: hidden; }
-        .flatpickr-months { background: #097040; }
-        .flatpickr-months .flatpickr-month { background: #097040; color: #fff; fill: #fff; height: 44px; }
-        .flatpickr-months .flatpickr-prev-month, .flatpickr-months .flatpickr-next-month { fill: #fff; color: #fff; padding: 10px 14px; }
-        .flatpickr-months .flatpickr-prev-month:hover, .flatpickr-months .flatpickr-next-month:hover { background: rgba(255,255,255,0.18); color: #fff; }
-        .flatpickr-months .flatpickr-prev-month svg, .flatpickr-months .flatpickr-next-month svg { fill: #fff; }
-        .flatpickr-current-month { color: #fff; font-size: 14px; font-weight: 600; padding-top: 9px; }
-        .flatpickr-current-month .flatpickr-monthDropdown-months { background: transparent; border: none; color: #fff; font-weight: 600; font-size: 14px; font-family: inherit; -webkit-appearance: none; appearance: none; cursor: pointer; outline: none; }
-        .flatpickr-current-month .flatpickr-monthDropdown-months option { background: #fff; color: #2c3e50; }
-        .flatpickr-current-month input.cur-year { color: #fff; font-weight: 600; font-size: 14px; }
-        .numInputWrapper:hover { background: rgba(255,255,255,0.12); border-radius: 4px; }
-        .numInputWrapper span.arrowUp::after { border-bottom-color: rgba(255,255,255,0.8); }
-        .numInputWrapper span.arrowDown::after { border-top-color: rgba(255,255,255,0.8); }
-        .flatpickr-weekdays { background: #0b8049; padding: 4px 0; }
-        span.flatpickr-weekday { background: transparent; color: rgba(255,255,255,0.85); font-size: 11px; font-weight: 700; letter-spacing: 0.4px; }
-        .flatpickr-day { border-radius: 8px; font-size: 13px; color: #2c3e50; max-width: 39px; height: 36px; line-height: 36px; border: 1px solid transparent; }
-        .flatpickr-day:hover, .flatpickr-day.prevMonthDay:hover, .flatpickr-day.nextMonthDay:hover { background: #e8f4ee; border-color: #e8f4ee; color: #097040; }
-        .flatpickr-day.today { border-color: #097040; font-weight: 700; }
-        .flatpickr-day.today:hover { background: #097040; color: #fff; border-color: #097040; }
-        .flatpickr-day.selected, .flatpickr-day.selected:hover, .flatpickr-day.startRange, .flatpickr-day.startRange:hover, .flatpickr-day.endRange, .flatpickr-day.endRange:hover { background: #097040; border-color: #097040; color: #fff; font-weight: 600; }
-        .flatpickr-day.inRange { background: #e8f4ee; border-color: #e8f4ee; box-shadow: -5px 0 0 #e8f4ee, 5px 0 0 #e8f4ee; color: #097040; }
-        .flatpickr-day.flatpickr-disabled, .flatpickr-day.flatpickr-disabled:hover { color: #cbd5e0; cursor: not-allowed; background: transparent; border-color: transparent; }
-        .flatpickr-day.prevMonthDay, .flatpickr-day.nextMonthDay { color: #cbd5e0; }
         /* ── Pagina-datumchecker ──────────────────────── */
         .page-checker {
             display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap;
@@ -212,11 +186,11 @@
                 <div class="form-row">
                     <div class="form-group">
                         <label for="start_date">Aankomst</label>
-                        <input type="text" id="start_date" name="start_date" readonly required placeholder="dd/mm/jjjj">
+                        <input type="text" id="start_date" name="start_date" readonly placeholder="dd/mm/jjjj">
                     </div>
                     <div class="form-group">
                         <label for="end_date">Vertrek</label>
-                        <input type="text" id="end_date" name="end_date" readonly required placeholder="dd/mm/jjjj">
+                        <input type="text" id="end_date" name="end_date" readonly placeholder="dd/mm/jjjj">
                     </div>
                 </div>
 
@@ -283,9 +257,11 @@
         var end    = document.getElementById("end_date");
         var guests = document.getElementById("guests");
         /* Vul datums/personen voor uit de datumchecker op de homepage */
-        var hash = window.location.hash;
-        if (hash && hash.indexOf('?') !== -1) {
-            var qs = hash.split('?')[1];
+        var qs = window.location.search ? window.location.search.slice(1) : '';
+        if (!qs && window.location.hash && window.location.hash.indexOf('?') !== -1) {
+            qs = window.location.hash.split('?')[1];
+        }
+        if (qs) {
             var params = new URLSearchParams(qs);
             if (start  && params.get('aankomst') && start._flatpickr)  start._flatpickr.setDate(params.get('aankomst'));
             if (end    && params.get('vertrek')  && end._flatpickr)    end._flatpickr.setDate(params.get('vertrek'));

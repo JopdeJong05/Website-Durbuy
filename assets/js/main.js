@@ -21,13 +21,15 @@
     const nav = document.querySelector('.main-nav');
     if (toggle && nav) {
         toggle.addEventListener('click', () => {
-            toggle.classList.toggle('is-open');
+            const isOpen = toggle.classList.toggle('is-open');
             nav.classList.toggle('is-open');
+            toggle.setAttribute('aria-expanded', String(isOpen));
         });
         nav.querySelectorAll('a').forEach(a => {
             a.addEventListener('click', () => {
                 toggle.classList.remove('is-open');
                 nav.classList.remove('is-open');
+                toggle.setAttribute('aria-expanded', 'false');
             });
         });
     }
@@ -62,24 +64,18 @@
     }
 
     // ── FAQ accordion ────────────────────────────────────
-    document.querySelectorAll('.faq__q').forEach(btn => {
+    document.querySelectorAll('.faq-vraag').forEach(btn => {
         btn.addEventListener('click', () => {
-            const expanded = btn.getAttribute('aria-expanded') === 'true';
-            const answer = btn.nextElementSibling;
-
-            // Optie: alle anderen sluiten
-            document.querySelectorAll('.faq__q').forEach(other => {
-                if (other !== btn) {
-                    other.setAttribute('aria-expanded', 'false');
-                    other.nextElementSibling.style.maxHeight = null;
-                }
+            const isOpen = btn.classList.contains('open');
+            document.querySelectorAll('.faq-vraag').forEach(other => {
+                other.classList.remove('open');
+                other.setAttribute('aria-expanded', 'false');
+                other.nextElementSibling.classList.remove('open');
             });
-
-            btn.setAttribute('aria-expanded', !expanded);
-            if (!expanded) {
-                answer.style.maxHeight = answer.scrollHeight + 'px';
-            } else {
-                answer.style.maxHeight = null;
+            if (!isOpen) {
+                btn.classList.add('open');
+                btn.setAttribute('aria-expanded', 'true');
+                btn.nextElementSibling.classList.add('open');
             }
         });
     });
@@ -189,11 +185,32 @@
         const btnText = btn ? btn.innerHTML : '';
         bookingForm.addEventListener('submit', (e) => {
             e.preventDefault();
+            if (!bookingForm.checkValidity()) {
+                bookingForm.reportValidity();
+                return;
+            }
+            const startInput = document.getElementById('start_date');
+            const endInput = document.getElementById('end_date');
+            if (startInput && endInput && (!startInput.value || !endInput.value)) {
+                alert('Selecteer eerst een aankomst- en vertrekdatum.');
+                const target = (!startInput.value ? startInput : endInput);
+                const focusEl = (target._flatpickr && target._flatpickr.altInput) || target;
+                focusEl.focus();
+                return;
+            }
+            if (startInput && endInput && endInput.value <= startInput.value) {
+                alert('De vertrekdatum moet na de aankomstdatum liggen.');
+                const focusEl = (endInput._flatpickr && endInput._flatpickr.altInput) || endInput;
+                focusEl.focus();
+                return;
+            }
             if (btn) { btn.disabled = true; btn.innerHTML = 'Verzenden…'; }
             emailjs.sendForm('contact_service', 'contact_form', bookingForm)
                 .then(() => {
                     showModal('booking-success');
                     bookingForm.reset();
+                    if (startInput && startInput._flatpickr) startInput._flatpickr.clear();
+                    if (endInput && endInput._flatpickr) endInput._flatpickr.clear();
                     if (btn) { btn.disabled = false; btn.innerHTML = btnText; }
                 })
                 .catch((err) => {

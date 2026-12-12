@@ -7,30 +7,14 @@
     <title>Contact & FAQ — Boszicht Durbuy</title>
     <meta name="description" content="Contacteer Boszicht Durbuy via e-mail of telefoon. Bekijk ook de veelgestelde vragen over uw verblijf.">
 
-    <link rel="shortcut icon" type="image/png" href="assets/logo/favicon.png">
+    <link rel="shortcut icon" type="image/png" href="assets/logo/icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Rufina:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="assets/images/selectie/VooraanzichtWP.webp" fetchpriority="high">
     <link rel="stylesheet" href="assets/css/style.css">
 
     <style>
-        /* ── FAQ (V4 stijl) ──────────────────────────── */
-        #faq { padding: 80px 0; background: var(--warm-50); }
-        .faq-list { max-width: 720px; margin: 48px auto 0; }
-        .faq-item { border: 1px solid #e8e8e8; border-radius: 8px; margin-bottom: 12px; overflow: hidden; }
-        .faq-vraag {
-            padding: 18px 24px; cursor: pointer; display: flex; justify-content: space-between;
-            align-items: center; background: #fff; font-weight: 600; font-size: 15px; color: #2c3e50;
-            transition: background 0.2s; border: none; width: 100%; text-align: left;
-            font-family: 'Poppins', sans-serif;
-        }
-        .faq-vraag:hover { background: #f5fbf7; }
-        .faq-vraag .faq-icon { font-size: 20px; color: #097040; transition: transform 0.3s; flex-shrink: 0; margin-left: 12px; }
-        .faq-vraag.open .faq-icon { transform: rotate(45deg); }
-        .faq-antwoord {
-            max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s ease;
-            padding: 0 24px; font-size: 14px; color: #666; line-height: 1.8;
-        }
-        .faq-antwoord.open { max-height: 300px; padding: 14px 24px 20px; }
-
         .contact-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -72,8 +56,6 @@
         .contact-btn--filled { background: var(--green-700); color: #fff; }
         .contact-btn--filled:hover { background: var(--green-800, #065f3a); border-color: var(--green-800, #065f3a); color: #fff; }
         .contact-card--location .contact-card__value { margin-bottom: 6px; }
-
-        @media (max-width: 767px) { #faq { padding: 50px 0; } }
     </style>
 </head>
 <body>
@@ -134,7 +116,7 @@
 </section>
 
 <!-- ── FAQ (V4 inhoud) ─────────────────────────────────── -->
-<section id="faq">
+<section id="faq" class="section--alt">
     <div class="container">
         <div class="section-header reveal">
             <span class="eyebrow">FAQ</span>
@@ -144,31 +126,31 @@
 
         <div class="faq-list reveal">
             <div class="faq-item">
-                <button class="faq-vraag">Hoeveel personen kunnen er verblijven? <span class="faq-icon">+</span></button>
+                <button type="button" class="faq-vraag" aria-expanded="false">Hoeveel personen kunnen er verblijven? <span class="faq-icon">+</span></button>
                 <div class="faq-antwoord">Het chalet biedt slaapruimte voor <strong>tot 5 personen.</strong></div>
             </div>
             <div class="faq-item">
-                <button class="faq-vraag">Zijn lakens en handdoeken inbegrepen? <span class="faq-icon">+</span></button>
+                <button type="button" class="faq-vraag" aria-expanded="false">Zijn lakens en handdoeken inbegrepen? <span class="faq-icon">+</span></button>
                 <div class="faq-antwoord">Ja, <strong>lakensets zijn altijd inbegrepen</strong> in de prijs. Handdoeken kunt u meenemen of ter plaatse huren.</div>
             </div>
             <div class="faq-item">
-                <button class="faq-vraag">Hoe ver is het van het centrum van Durbuy? <span class="faq-icon">+</span></button>
+                <button type="button" class="faq-vraag" aria-expanded="false">Hoe ver is het van het centrum van Durbuy? <span class="faq-icon">+</span></button>
                 <div class="faq-antwoord">Het chalet ligt op slechts <strong>3 km</strong> van het gezellige centrum van Durbuy.</div>
             </div>
             <div class="faq-item">
-                <button class="faq-vraag">Wanneer kan ik inchecken en uitchecken? <span class="faq-icon">+</span></button>
+                <button type="button" class="faq-vraag" aria-expanded="false">Wanneer kan ik inchecken en uitchecken? <span class="faq-icon">+</span></button>
                 <div class="faq-antwoord">Inchecken kan <strong>vanaf 15.00 uur</strong>. Uitchecken dient te gebeuren voor <strong>10.00 uur</strong>. Bij aankomst na sluitingstijd van de receptie neemt u best vooraf contact met ons op.</div>
             </div>
             <div class="faq-item">
-                <button class="faq-vraag">Is er toegang tot het zwembad? <span class="faq-icon">+</span></button>
+                <button type="button" class="faq-vraag" aria-expanded="false">Is er toegang tot het zwembad? <span class="faq-icon">+</span></button>
                 <div class="faq-antwoord">Ja, als gast van Boszicht heeft u <strong>toegang tot het overdekte verwarmde zwembad</strong> van het Sunclass park. Buiten vakanties is het open van 10.00–17.00 u (vrijdag tot 21.00 u).</div>
             </div>
             <div class="faq-item">
-                <button class="faq-vraag">Zijn huisdieren toegelaten? <span class="faq-icon">+</span></button>
+                <button type="button" class="faq-vraag" aria-expanded="false">Zijn huisdieren toegelaten? <span class="faq-icon">+</span></button>
                 <div class="faq-antwoord">Nee, helaas kunnen we huisdieren niet toelaten.</div>
             </div>
             <div class="faq-item">
-                <button class="faq-vraag">Wat zijn de annuleringsvoorwaarden? <span class="faq-icon">+</span></button>
+                <button type="button" class="faq-vraag" aria-expanded="false">Wat zijn de annuleringsvoorwaarden? <span class="faq-icon">+</span></button>
                 <div class="faq-antwoord">U kunt uw boeking <strong>tot 30 dagen voor aankomst kosteloos annuleren</strong>. Bij annulering binnen de 30 dagen worden de reeds betaalde kosten niet teruggestort.</div>
             </div>
         </div>
@@ -190,20 +172,5 @@
 
 <script src="assets/js/partials.js"></script>
 <script src="assets/js/main.js"></script>
-<script>
-    document.querySelectorAll('.faq-vraag').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-            var isOpen = this.classList.contains('open');
-            document.querySelectorAll('.faq-vraag').forEach(function(b) {
-                b.classList.remove('open');
-                b.nextElementSibling.classList.remove('open');
-            });
-            if (!isOpen) {
-                this.classList.add('open');
-                this.nextElementSibling.classList.add('open');
-            }
-        });
-    });
-</script>
 </body>
 </html>
