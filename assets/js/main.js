@@ -242,11 +242,15 @@
     }
 
     // ── Actieve nav-link op huidige pagina ───────────────
-    const path = window.location.pathname.split('/').pop() || 'index.html';
+    const normalizePath = (p) => {
+        const clean = p.replace(/\/+$/, '').replace(/\.html$/, '');
+        return (clean === '' || clean === '/index') ? '/' : clean;
+    };
+    const currentPath = normalizePath(window.location.pathname);
     document.querySelectorAll('.main-nav a').forEach(a => {
         const href = a.getAttribute('href');
-        if (href === path || (path === '' && href === 'index.html') ||
-            (path === 'index.html' && href === 'index.html')) {
+        if (!href || href.startsWith('#') || href.startsWith('http')) return;
+        if (normalizePath(href) === currentPath) {
             a.classList.add('active');
         }
     });

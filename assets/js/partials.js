@@ -10,14 +10,14 @@
     const header = `
 <header class="site-header">
     <div class="container nav-wrap">
-        <a href="index.html" class="brand">Boszicht</a>
+        <a href="/" class="brand">Boszicht</a>
         <nav class="main-nav" aria-label="Hoofdnavigatie">
             <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="accommodatie.html">Accommodatie</a></li>
-                <li><a href="omgeving.html">Omgeving</a></li>
-                <li><a href="contact.html">Contact</a></li>
-                <li><a href="boeken.html" class="nav-cta" style="padding:10px 22px;width:auto;white-space:nowrap;">Reserveer</a></li>
+                <li><a href="/">Home</a></li>
+                <li><a href="/accommodatie">Accommodatie</a></li>
+                <li><a href="/omgeving">Omgeving</a></li>
+                <li><a href="/contact">Contact</a></li>
+                <li><a href="/boeken" class="nav-cta" style="padding:10px 22px;width:auto;white-space:nowrap;">Reserveer</a></li>
             </ul>
         </nav>
         <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
@@ -32,16 +32,16 @@
     <div class="container">
         <div class="footer-grid">
             <div class="footer-about">
-                <a href="index.html" class="footer-brand">Boszicht</a>
+                <a href="/" class="footer-brand">Boszicht</a>
                 <p>"Beleef natuur en rust, jouw chalet midden in de bossen van Durbuy"</p>
             </div>
             <div class="footer-col">
                 <h4>Pagina's</h4>
                 <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="accommodatie.html">Accommodatie</a></li>
-                    <li><a href="omgeving.html">Omgeving</a></li>
-                    <li><a href="boeken.html">Boeken</a></li>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/accommodatie">Accommodatie</a></li>
+                    <li><a href="/omgeving">Omgeving</a></li>
+                    <li><a href="/boeken">Boeken</a></li>
                 </ul>
             </div>
             <div class="footer-col">
@@ -56,9 +56,9 @@
             <div class="footer-col">
                 <h4>Praktisch</h4>
                 <ul>
-                    <li><a href="contact.html#faq">Veelgestelde vragen</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                    <li><a href="boeken.html#prijzen">Prijzen</a></li>
+                    <li><a href="/contact#faq">Veelgestelde vragen</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/boeken#prijzen">Prijzen</a></li>
                 </ul>
             </div>
         </div>

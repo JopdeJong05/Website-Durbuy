@@ -485,7 +485,7 @@
                         <li>Eigen terras midden in het bos</li>
                         <li>Gratis WiFi en parkeerplaats</li>
                     </ul>
-                    <a href="accommodatie.html" class="btn btn--primary" style="margin-top:28px;">Bekijk de
+                    <a href="/accommodatie" class="btn btn--primary" style="margin-top:28px;">Bekijk de
                         accommodatie</a>
                 </div>
             </div>
@@ -629,7 +629,7 @@
             <div class="cta-banner reveal">
                 <h2>Klaar voor een onvergetelijke vakantie?</h2>
                 <p>Bekijk de beschikbaarheid en boek vandaag nog uw verblijf in Boszicht.</p>
-                <a href="boeken.html" class="btn btn--outline btn--large">Bekijk beschikbaarheid</a>
+                <a href="/boeken" class="btn btn--outline btn--large">Bekijk beschikbaarheid</a>
             </div>
         </div>
     </section>
@@ -689,24 +689,24 @@
                         if (available === true) {
                             showResult('available', '✓',
                                 'Deze periode is beschikbaar!',
-                                'boeken.html?' + new URLSearchParams({ aankomst: hcStart.value, vertrek: hcEnd.value }).toString() + '#formulier',
+                                '/boeken?' + new URLSearchParams({ aankomst: hcStart.value, vertrek: hcEnd.value }).toString() + '#formulier',
                                 'Boek nu →');
                         } else if (available === false) {
                             showResult('unavailable', '✗',
                                 'Deze periode is helaas (deels) bezet.',
-                                'boeken.html',
+                                '/boeken',
                                 'Bekijk de agenda →');
                         } else {
                             showResult('warning', '📅',
                                 'Beschikbaarheid kon niet automatisch worden gecontroleerd.',
-                                'boeken.html',
+                                '/boeken',
                                 'Bekijk de agenda →');
                         }
                     })
                     .catch(function () {
                         showResult('warning', '📅',
                             'Beschikbaarheid kon niet automatisch worden gecontroleerd.',
-                            'boeken.html',
+                            '/boeken',
                             'Bekijk de agenda →');
                     })
                     .then(function () {
