@@ -180,11 +180,38 @@
 
     // ── Boekingsformulier (EmailJS) ──────────────────────
     const bookingForm = document.getElementById('booking-form');
+    const bookingError = document.getElementById('booking-error');
+    const showBookingError = (msg) => {
+        if (bookingError) {
+            bookingError.textContent = msg;
+            bookingError.style.display = 'block';
+        } else {
+            alert(msg);
+        }
+    };
+    const hideBookingError = () => {
+        if (bookingError) bookingError.style.display = 'none';
+    };
+    const updateNights = () => {
+        const nightsEl = document.getElementById('booking-nights');
+        const s = document.getElementById('start_date');
+        const e = document.getElementById('end_date');
+        if (!nightsEl || !s || !e) return;
+        if (s.value && e.value && e.value > s.value) {
+            const n = Math.round((new Date(e.value) - new Date(s.value)) / 86400000);
+            nightsEl.textContent = n + (n === 1 ? ' nacht geselecteerd' : ' nachten geselecteerd');
+            nightsEl.style.display = 'block';
+        } else {
+            nightsEl.style.display = 'none';
+        }
+    };
+
     if (bookingForm && window.emailjs) {
         const btn = bookingForm.querySelector('button[type="submit"]');
         const btnText = btn ? btn.innerHTML : '';
         bookingForm.addEventListener('submit', (e) => {
             e.preventDefault();
+            hideBookingError();
             if (!bookingForm.checkValidity()) {
                 bookingForm.reportValidity();
                 return;
@@ -192,14 +219,14 @@
             const startInput = document.getElementById('start_date');
             const endInput = document.getElementById('end_date');
             if (startInput && endInput && (!startInput.value || !endInput.value)) {
-                alert('Selecteer eerst een aankomst- en vertrekdatum.');
+                showBookingError('Selecteer eerst een aankomst- en vertrekdatum.');
                 const target = (!startInput.value ? startInput : endInput);
                 const focusEl = (target._flatpickr && target._flatpickr.altInput) || target;
                 focusEl.focus();
                 return;
             }
             if (startInput && endInput && endInput.value <= startInput.value) {
-                alert('De vertrekdatum moet na de aankomstdatum liggen.');
+                showBookingError('De vertrekdatum moet na de aankomstdatum liggen.');
                 const focusEl = (endInput._flatpickr && endInput._flatpickr.altInput) || endInput;
                 focusEl.focus();
                 return;
@@ -211,11 +238,12 @@
                     bookingForm.reset();
                     if (startInput && startInput._flatpickr) startInput._flatpickr.clear();
                     if (endInput && endInput._flatpickr) endInput._flatpickr.clear();
+                    updateNights();
                     if (btn) { btn.disabled = false; btn.innerHTML = btnText; }
                 })
                 .catch((err) => {
                     console.error('EmailJS:', err);
-                    alert('Er is iets misgegaan. Stuur ons gerust een mail op boszichtdurbuy@gmail.com');
+                    showBookingError('Er is iets misgegaan bij het verzenden. Stuur ons gerust een mail op boszichtdurbuy@gmail.com');
                     if (btn) { btn.disabled = false; btn.innerHTML = btnText; }
                 });
         });
@@ -228,7 +256,8 @@
         const fpEnd = flatpickr(end, {
             dateFormat: 'Y-m-d', altInput: true, altFormat: 'd/m/Y',
             minDate: 'today', locale: 'nl', disableMobile: true,
-            onReady: function (sel, dateStr, fp) { fp.altInput.placeholder = 'dd/mm/jjjj'; }
+            onReady: function (sel, dateStr, fp) { fp.altInput.placeholder = 'dd/mm/jjjj'; },
+            onChange: function () { hideBookingError(); updateNights(); }
         });
         flatpickr(start, {
             dateFormat: 'Y-m-d', altInput: true, altFormat: 'd/m/Y',
@@ -237,6 +266,8 @@
             onChange: function (sel, dateStr) {
                 fpEnd.set('minDate', dateStr);
                 if (fpEnd.selectedDates[0] && fpEnd.selectedDates[0] <= sel[0]) fpEnd.clear();
+                hideBookingError();
+                updateNights();
             }
         });
     }

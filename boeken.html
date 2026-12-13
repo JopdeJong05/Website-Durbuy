@@ -6,6 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Boeken & Beschikbaarheid — Boszicht Durbuy</title>
     <meta name="description" content="Bekijk de beschikbaarheid van vakantiehuisje Boszicht in Durbuy en reserveer eenvoudig via ons boekingsformulier.">
+    <link rel="canonical" href="https://boszicht-durbuy.be/boeken">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="nl_BE">
+    <meta property="og:site_name" content="Boszicht Durbuy">
+    <meta property="og:title" content="Boeken & Beschikbaarheid — Boszicht Durbuy">
+    <meta property="og:description" content="Bekijk de beschikbaarheid van vakantiehuisje Boszicht in Durbuy en reserveer eenvoudig via ons boekingsformulier.">
+    <meta property="og:url" content="https://boszicht-durbuy.be/boeken">
+    <meta property="og:image" content="https://boszicht-durbuy.be/assets/images/selectie/VooraanzichtWP.webp">
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="shortcut icon" type="image/png" href="assets/logo/icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -194,6 +203,8 @@
                     </div>
                 </div>
 
+                <div class="booking-nights" id="booking-nights" style="display:none;"></div>
+
                 <div class="form-group">
                     <label for="guests">Aantal personen</label>
                     <select id="guests" name="guests">
@@ -209,6 +220,8 @@
                     <label for="message">Vraag of opmerking <span class="optional">(optioneel)</span></label>
                     <textarea id="message" name="message" placeholder="Heeft u een specifieke vraag of speciale wensen?"></textarea>
                 </div>
+
+                <div class="form-error" id="booking-error" role="alert" style="display:none;"></div>
 
                 <button type="submit" class="btn btn--primary btn--block btn--large">
                     Verstuur aanvraag
@@ -263,8 +276,8 @@
         }
         if (qs) {
             var params = new URLSearchParams(qs);
-            if (start  && params.get('aankomst') && start._flatpickr)  start._flatpickr.setDate(params.get('aankomst'));
-            if (end    && params.get('vertrek')  && end._flatpickr)    end._flatpickr.setDate(params.get('vertrek'));
+            if (start  && params.get('aankomst') && start._flatpickr)  start._flatpickr.setDate(params.get('aankomst'), true);
+            if (end    && params.get('vertrek')  && end._flatpickr)    end._flatpickr.setDate(params.get('vertrek'), true);
             if (guests && params.get('personen')) guests.value = params.get('personen');
             var formulier = document.getElementById('formulier');
             if (!formulier) formulier = document.querySelector('.form-card');
@@ -320,8 +333,8 @@
                         /* Kopieer datums ook naar het boekformulier */
                         var s = document.getElementById('start_date');
                         var e = document.getElementById('end_date');
-                        if (s && s._flatpickr) s._flatpickr.setDate(pcStart.value);
-                        if (e && e._flatpickr) e._flatpickr.setDate(pcEnd.value);
+                        if (s && s._flatpickr) s._flatpickr.setDate(pcStart.value, true);
+                        if (e && e._flatpickr) e._flatpickr.setDate(pcEnd.value, true);
                     } else if (ok === false) {
                         showR('unavailable', '✗', 'Deze periode is helaas (deels) bezet. Kies andere data via de kalender hieronder.', null, null);
                     } else {
