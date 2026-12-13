@@ -16,8 +16,11 @@
         href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Rufina:wght@400;700&display=swap"
         rel="stylesheet">
     <link rel="preload" as="image" href="assets/images/selectie/VooraanzichtWP.webp" fetchpriority="high">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"></noscript>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" media="print"
+        onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    </noscript>
     <link rel="stylesheet" href="assets/css/style.css">
 
     <style>
@@ -71,22 +74,35 @@
         /* ── Beoordelingen ───────────────────────────── */
         #beoordelingen {
             padding: 80px 0;
-            background: var(--green-50);
+            background: var(--white);
         }
 
-        .beoordeling-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
+        .beoordeling-carousel {
+            position: relative;
             margin-top: 48px;
         }
 
+        .beoordeling-viewport {
+            overflow: hidden;
+            padding: 6px 4px 14px;
+            margin: -6px -4px 0;
+        }
+
+        .beoordeling-track {
+            display: flex;
+            gap: 24px;
+            transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+            will-change: transform;
+        }
+
         .beoordeling-item {
+            flex: 0 0 calc((100% - 48px) / 3);
+            height: 290px;
             background: white;
-            padding: 28px;
+            padding: 24px 26px;
             border-radius: 10px;
             box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
-            border: 1px solid #f0f0f0;
+            border: 1px solid #e6eee9;
             display: flex;
             flex-direction: column;
         }
@@ -95,16 +111,35 @@
             color: #f59e0b;
             font-size: 18px;
             letter-spacing: 2px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
+            flex-shrink: 0;
         }
 
         .beoordeling-tekst {
             color: #666;
             font-style: italic;
-            line-height: 1.8;
+            line-height: 1.7;
             flex-grow: 1;
-            margin-bottom: 18px;
-            font-size: 15px;
+            min-height: 0;
+            overflow-y: auto;
+            padding-right: 6px;
+            margin-bottom: 16px;
+            font-size: 14.5px;
+            scrollbar-width: thin;
+            scrollbar-color: #cbd5e0 transparent;
+        }
+
+        .beoordeling-tekst::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .beoordeling-tekst::-webkit-scrollbar-thumb {
+            background: #cbd5e0;
+            border-radius: 4px;
+        }
+
+        .beoordeling-tekst::-webkit-scrollbar-track {
+            background: transparent;
         }
 
         .beoordeling-naam {
@@ -112,11 +147,79 @@
             color: #2c3e50;
             font-size: 14px;
             font-family: 'Poppins', sans-serif;
+            flex-shrink: 0;
         }
 
         .beoordeling-bron {
             color: #aaa;
             font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .beoordeling-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 22px;
+        }
+
+        .beoordeling-nav {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: white;
+            border: 1px solid #d6e8dd;
+            color: var(--green-700);
+            font-size: 20px;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+        }
+
+        .beoordeling-nav:hover {
+            background: var(--green-700);
+            border-color: var(--green-700);
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        .beoordeling-dots {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .beoordeling-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #cbd5e0;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .beoordeling-dot.active {
+            background: var(--green-700);
+            transform: scale(1.25);
+        }
+
+        @media (max-width: 991px) {
+            .beoordeling-item {
+                flex: 0 0 calc((100% - 24px) / 2);
+            }
+        }
+
+        @media (max-width: 639px) {
+            .beoordeling-item {
+                flex: 0 0 100%;
+            }
         }
 
         /* ── Hero datumchecker ───────────────────────── */
@@ -404,6 +507,58 @@
         <div class="hero__scroll-hint">Scroll</div>
     </section>
 
+    <!-- ── ACCOMMODATIE TEASER ─────────────────────────────── -->
+    <section class="section">
+        <div class="container">
+            <div class="split reveal">
+                <div class="split__media accom-carousel">
+                    <img src="assets/images/selectie/VooraanzichtWP.webp" class="carousel-slide active"
+                        alt="Het chalet van buiten" loading="lazy" decoding="async">
+                    <img src="assets/images/selectie/buiten 2.jpg" class="carousel-slide" alt="Gevel en tuin"
+                        loading="lazy" decoding="async">
+                    <img src="assets/images/selectie/buiten avond.jpeg" class="carousel-slide"
+                        alt="Sfeervolle avondfoto" loading="lazy" decoding="async">
+                    <img src="assets/images/selectie/woonkamer.jpg" class="carousel-slide" alt="Woonkamer"
+                        loading="lazy" decoding="async">
+                    <img src="assets/images/selectie/keuken.jpg" class="carousel-slide" alt="Keuken" loading="lazy"
+                        decoding="async">
+                    <img src="assets/images/selectie/terras (1).jpg" class="carousel-slide" alt="Terras" loading="lazy"
+                        decoding="async">
+                    <img src="assets/images/selectie/slaapkamer 1.jpg" class="carousel-slide" alt="Slaapkamer"
+                        loading="lazy" decoding="async">
+                    <button type="button" class="carousel-btn carousel-btn--prev" aria-label="Vorige">&#8249;</button>
+                    <button type="button" class="carousel-btn carousel-btn--next" aria-label="Volgende">&#8250;</button>
+                    <div class="carousel-dots">
+                        <button type="button" class="carousel-dot active" data-idx="0" aria-label="Foto 1"></button>
+                        <button type="button" class="carousel-dot" data-idx="1" aria-label="Foto 2"></button>
+                        <button type="button" class="carousel-dot" data-idx="2" aria-label="Foto 3"></button>
+                        <button type="button" class="carousel-dot" data-idx="3" aria-label="Foto 4"></button>
+                        <button type="button" class="carousel-dot" data-idx="4" aria-label="Foto 5"></button>
+                        <button type="button" class="carousel-dot" data-idx="5" aria-label="Foto 6"></button>
+                        <button type="button" class="carousel-dot" data-idx="6" aria-label="Foto 7"></button>
+                    </div>
+                </div>
+                <div class="split__content">
+                    <span class="eyebrow"
+                        style="color:var(--green-700);font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;display:inline-block;margin-bottom:14px;">De
+                        Accommodatie</span>
+                    <h3>Comfortabel verblijf in de bossen</h3>
+                    <p>Welkom in Boszicht — een sfeervol vakantiehuisje midden in de natuur. Met meerdere slaapkamers,
+                        een woonkamer, volledig uitgeruste keuken en een eigen terras vindt u alles om met familie of
+                        vrienden te ontspannen.</p>
+                    <ul class="split__list">
+                        <li>Geschikt voor 5 personen</li>
+                        <li>Volledig ingerichte keuken en woonkamer</li>
+                        <li>Eigen terras midden in het bos</li>
+                        <li>Gratis WiFi en parkeerplaats</li>
+                    </ul>
+                    <a href="/accommodatie" class="btn btn--primary" style="margin-top:28px;">Bekijk de
+                        accommodatie</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- ── VOORDELEN (V4) ──────────────────────────────────── -->
     <section id="voordelen">
         <div class="container">
@@ -442,58 +597,114 @@
         </div>
     </section>
 
-    <!-- ── ACCOMMODATIE TEASER ─────────────────────────────── -->
-    <section class="section section--alt">
+    <!-- ── BEOORDELINGEN ────────────────────────────────────── -->
+    <section id="beoordelingen">
         <div class="container">
-            <div class="split reveal">
-                <div class="split__media accom-carousel">
-                    <img src="assets/images/selectie/VooraanzichtWP.webp" class="carousel-slide active"
-                        alt="Het chalet van buiten" loading="lazy" decoding="async">
-                    <img src="assets/images/selectie/buiten 2.jpg" class="carousel-slide" alt="Gevel en tuin"
-                        loading="lazy" decoding="async">
-                    <img src="assets/images/selectie/buiten avond.jpeg" class="carousel-slide"
-                        alt="Sfeervolle avondfoto" loading="lazy" decoding="async">
-                    <img src="assets/images/selectie/woonkamer.jpg" class="carousel-slide" alt="Woonkamer"
-                        loading="lazy" decoding="async">
-                    <img src="assets/images/selectie/keuken.jpg" class="carousel-slide" alt="Keuken" loading="lazy" decoding="async">
-                    <img src="assets/images/selectie/terras (1).jpg" class="carousel-slide" alt="Terras" loading="lazy" decoding="async">
-                    <img src="assets/images/selectie/slaapkamer 1.jpg" class="carousel-slide" alt="Slaapkamer"
-                        loading="lazy" decoding="async">
-                    <button type="button" class="carousel-btn carousel-btn--prev" aria-label="Vorige">&#8249;</button>
-                    <button type="button" class="carousel-btn carousel-btn--next" aria-label="Volgende">&#8250;</button>
-                    <div class="carousel-dots">
-                        <button type="button" class="carousel-dot active" data-idx="0" aria-label="Foto 1"></button>
-                        <button type="button" class="carousel-dot" data-idx="1" aria-label="Foto 2"></button>
-                        <button type="button" class="carousel-dot" data-idx="2" aria-label="Foto 3"></button>
-                        <button type="button" class="carousel-dot" data-idx="3" aria-label="Foto 4"></button>
-                        <button type="button" class="carousel-dot" data-idx="4" aria-label="Foto 5"></button>
-                        <button type="button" class="carousel-dot" data-idx="5" aria-label="Foto 6"></button>
-                        <button type="button" class="carousel-dot" data-idx="6" aria-label="Foto 7"></button>
+            <div class="section-header reveal">
+                <span class="eyebrow">Wat gasten zeggen</span>
+                <h2>Beoordelingen</h2>
+            </div>
+            <div class="beoordeling-carousel reveal">
+                <div class="beoordeling-viewport">
+                    <div class="beoordeling-track">
+                        <div class="beoordeling-item">
+                            <div class="beoordeling-sterren">★★★★★</div>
+                            <p class="beoordeling-tekst">"Toplocatie vlak bij Durbuy! De bedden waren heerlijk, de
+                                keuken
+                                volledig uitgerust en de communicatie met de host verliep vlot. Fijn pluspunt:
+                                oplaadpalen voor
+                                elektrische auto’s op het park."</p>
+                            <div class="beoordeling-naam">Maarten</div>
+                            <div class="beoordeling-bron">Geverifieerde beoordeling</div>
+                        </div>
+                        <div class="beoordeling-item">
+                            <div class="beoordeling-sterren">★★★★★</div>
+                            <p class="beoordeling-tekst">"Prachtig ingerichte chalet op een topligging in de bossen en
+                                op
+                                wandelafstand van Durbuy. Gezellig gedecoreerd in kerstsfeer wat de beleving compleet
+                                maakte!
+                                Voorzien van alle comfort en al wat we nodig hadden voor een kort verblijf."</p>
+                            <div class="beoordeling-naam">Michel</div>
+                            <div class="beoordeling-bron">Geverifieerde beoordeling</div>
+                        </div>
+                        <div class="beoordeling-item">
+                            <div class="beoordeling-sterren">★★★★★</div>
+                            <p class="beoordeling-tekst">"Heel gezellig ingericht , zeer proper ! Aangenaam contact met
+                                de
+                                eigenaar"</p>
+                            <div class="beoordeling-naam">Evelien</div>
+                            <div class="beoordeling-bron">Geverifieerde beoordeling</div>
+                        </div>
+                        <div class="beoordeling-item">
+                            <div class="beoordeling-sterren">★★★★★</div>
+                            <p class="beoordeling-tekst">"Deze plek was uitstekend: midden in de natuur, veel
+                                wandelroutes in de
+                                buurt, tal van activiteiten op 5 minuten rijden, een uitstekende bakkerij en slagerij in
+                                de buurt,
+                                goede restaurants, zeer mooi ingericht en gedecoreerd. Een tweede bezoek waard."</p>
+                            <div class="beoordeling-naam">Jurgen</div>
+                            <div class="beoordeling-bron">Geverifieerde beoordeling</div>
+                        </div>
+                        <div class="beoordeling-item">
+                            <div class="beoordeling-sterren">★★★★★</div>
+                            <p class="beoordeling-tekst">"Kraaknet en heel gezellig, zalig vertoeven met de kindjes. Wij
+                                komen nog
+                                eens terug voor een paar dagen langer."</p>
+                            <div class="beoordeling-naam">Jessica</div>
+                            <div class="beoordeling-bron">Geverifieerde beoordeling</div>
+                        </div>
+                        <div class="beoordeling-item">
+                            <div class="beoordeling-sterren">★★★★★</div>
+                            <p class="beoordeling-tekst">"Erg leuk huisje in het bos! Makkelijk te vinden en heel erg
+                                schoon en
+                                goed onderhouden. Erg gezellig en zeker aan te raden"</p>
+                            <div class="beoordeling-naam">Tijmen</div>
+                            <div class="beoordeling-bron">Geverifieerde beoordeling</div>
+                        </div>
+                        <div class="beoordeling-item">
+                            <div class="beoordeling-sterren">★★★★★</div>
+                            <p class="beoordeling-tekst">"We hebben een heerlijk Halloweenweekendje gehad! Ook op het
+                                park was er
+                                een leuk evenement voor de kinderen georganiseerd, wat het verblijf extra gezellig
+                                maakte.
+                                Daarnaast hadden we een uitstapje naar Halloween Valley in Durbuy gepland. Dit was
+                                ontzettend
+                                dichtbij en helemaal in de gezellige Halloweensfeer. Het huisje was netjes, sfeervol en
+                                van alle
+                                gemakken voorzien. Er is duidelijk aan alles gedacht om het de gasten zo comfortabel en
+                                gemakkelijk mogelijk te maken. Echt aan niets ontbrak het! Complimenten voor de
+                                gastvrijheid en
+                                de fijne verzorging van het huisje. We hebben enorm genoten! 👻🎃"</p>
+                            <div class="beoordeling-naam">Dominique</div>
+                            <div class="beoordeling-bron">Geverifieerde beoordeling</div>
+                        </div>
+                        <div class="beoordeling-item">
+                            <div class="beoordeling-sterren">★★★★★</div>
+                            <p class="beoordeling-tekst">"We troffen het met het weer en het mooie huisje waar we
+                                mochten
+                                verblijven. We zijn veel buiten geweest omdat het weer geweldig was evenals de omgeving,
+                                terug bij
+                                het huisje was het lekker bijkomen op deze mooie en verzorgde plek in het bos. We zullen
+                                hier
+                                zeker terug komen!"</p>
+                            <div class="beoordeling-naam">Hans</div>
+                            <div class="beoordeling-bron">Geverifieerde beoordeling</div>
+                        </div>
                     </div>
                 </div>
-                <div class="split__content">
-                    <span class="eyebrow"
-                        style="color:var(--green-700);font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;display:inline-block;margin-bottom:14px;">De
-                        Accommodatie</span>
-                    <h3>Comfortabel verblijf in de bossen</h3>
-                    <p>Welkom in Boszicht — een sfeervol vakantiehuisje midden in de natuur. Met meerdere slaapkamers,
-                        een woonkamer, volledig uitgeruste keuken en een eigen terras vindt u alles om met familie of
-                        vrienden te ontspannen.</p>
-                    <ul class="split__list">
-                        <li>Geschikt voor 5 personen</li>
-                        <li>Volledig ingerichte keuken en woonkamer</li>
-                        <li>Eigen terras midden in het bos</li>
-                        <li>Gratis WiFi en parkeerplaats</li>
-                    </ul>
-                    <a href="/accommodatie" class="btn btn--primary" style="margin-top:28px;">Bekijk de
-                        accommodatie</a>
+                <div class="beoordeling-controls">
+                    <button type="button" class="beoordeling-nav beoordeling-nav--prev"
+                        aria-label="Vorige beoordeling">&#8249;</button>
+                    <div class="beoordeling-dots"></div>
+                    <button type="button" class="beoordeling-nav beoordeling-nav--next"
+                        aria-label="Volgende beoordeling">&#8250;</button>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- ── HET PARK ────────────────────────────────────────── -->
-    <section class="section">
+    <section class="section section--green">
         <div class="container">
             <div class="section-header reveal">
                 <span class="eyebrow">Het Park</span>
@@ -535,41 +746,6 @@
         </div>
     </section>
 
-    <!-- ── BEOORDELINGEN ────────────────────────────────────── -->
-    <section id="beoordelingen">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="eyebrow">Wat gasten zeggen</span>
-                <h2>Beoordelingen</h2>
-            </div>
-            <div class="beoordeling-grid reveal">
-                <div class="beoordeling-item">
-                    <div class="beoordeling-sterren">★★★★★</div>
-                    <p class="beoordeling-tekst">"Toplocatie vlak bij Durbuy! De bedden waren heerlijk, de keuken
-                        volledig uitgerust en de communicatie met de host verliep vlot. Fijn pluspunt: oplaadpalen voor
-                        elektrische auto’s op het park."</p>
-                    <div class="beoordeling-naam">Maarten</div>
-                    <div class="beoordeling-bron">Geverifieerde beoordeling</div>
-                </div>
-                <div class="beoordeling-item">
-                    <div class="beoordeling-sterren">★★★★★</div>
-                    <p class="beoordeling-tekst">"Prachtig ingerichte chalet op een topligging in de bossen en op
-                        wandelafstand van Durbuy. Gezellig gedecoreerd in kerstsfeer wat de beleving compleet maakte!
-                        Voorzien van alle comfort en al wat we nodig hadden voor een kort verblijf."</p>
-                    <div class="beoordeling-naam">Michel</div>
-                    <div class="beoordeling-bron">Geverifieerde beoordeling</div>
-                </div>
-                <div class="beoordeling-item">
-                    <div class="beoordeling-sterren">★★★★★</div>
-                    <p class="beoordeling-tekst">"Heel gezellig ingericht , zeer proper ! Aangenaam contact met de
-                        eigenaar"</p>
-                    <div class="beoordeling-naam">Evelien</div>
-                    <div class="beoordeling-bron">Geverifieerde beoordeling</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- ── FAQ (V4) ────────────────────────────────────────── -->
     <section id="faq">
         <div class="container">
@@ -578,43 +754,45 @@
             </div>
             <div class="faq-list reveal">
                 <div class="faq-item">
-                    <button type="button" class="faq-vraag" aria-expanded="false">Hoeveel personen kunnen er verblijven? <span
-                            class="faq-icon">+</span></button>
+                    <button type="button" class="faq-vraag" aria-expanded="false">Hoeveel personen kunnen er verblijven?
+                        <span class="faq-icon">+</span></button>
                     <div class="faq-antwoord">Het chalet biedt slaapruimte voor <strong>5 personen</strong>, verdeeld
                         over 2 slaapkamers en een extra bed op de overloop.</div>
                 </div>
                 <div class="faq-item">
-                    <button type="button" class="faq-vraag" aria-expanded="false">Zijn lakens en handdoeken inbegrepen? <span
-                            class="faq-icon">+</span></button>
+                    <button type="button" class="faq-vraag" aria-expanded="false">Zijn lakens en handdoeken inbegrepen?
+                        <span class="faq-icon">+</span></button>
                     <div class="faq-antwoord">Ja. <strong>Lakensets en schoonmaak zijn altijd inbegrepen</strong> in de
                         prijs. Handdoeken (ook keukenhanddoeken) kunt u meenemen of ter plaatse regelen.</div>
                 </div>
                 <div class="faq-item">
-                    <button type="button" class="faq-vraag" aria-expanded="false">Hoe ver is het van het centrum van Durbuy? <span
-                            class="faq-icon">+</span></button>
+                    <button type="button" class="faq-vraag" aria-expanded="false">Hoe ver is het van het centrum van
+                        Durbuy? <span class="faq-icon">+</span></button>
                     <div class="faq-antwoord">Het chalet ligt op slechts <strong>3 km</strong> van het gezellige centrum
                         van Durbuy.</div>
                 </div>
                 <div class="faq-item">
-                    <button type="button" class="faq-vraag" aria-expanded="false">Wanneer kan ik inchecken en uitchecken? <span
-                            class="faq-icon">+</span></button>
+                    <button type="button" class="faq-vraag" aria-expanded="false">Wanneer kan ik inchecken en
+                        uitchecken? <span class="faq-icon">+</span></button>
                     <div class="faq-antwoord">Inchecken kan <strong>vanaf 15.00 uur</strong>. Uitchecken dient te
                         gebeuren voor <strong>10.00 uur</strong>. Bij aankomst na sluitingstijd van de receptie neemt u
                         best vooraf contact met ons op.</div>
                 </div>
                 <div class="faq-item">
-                    <button type="button" class="faq-vraag" aria-expanded="false">Is er toegang tot het zwembad? <span class="faq-icon">+</span></button>
+                    <button type="button" class="faq-vraag" aria-expanded="false">Is er toegang tot het zwembad? <span
+                            class="faq-icon">+</span></button>
                     <div class="faq-antwoord">Ja, als gast van Boszicht heeft u <strong>toegang tot het overdekte
                             verwarmde zwembad</strong> van het Sunclass park. Buiten vakanties is het open van
                         10.00–17.00 u (vrijdag tot 21.00 u).</div>
                 </div>
                 <div class="faq-item">
-                    <button type="button" class="faq-vraag" aria-expanded="false">Zijn huisdieren toegelaten? <span class="faq-icon">+</span></button>
+                    <button type="button" class="faq-vraag" aria-expanded="false">Zijn huisdieren toegelaten? <span
+                            class="faq-icon">+</span></button>
                     <div class="faq-antwoord">Nee, helaas kunnen we geen huisdieren toelaten.</div>
                 </div>
                 <div class="faq-item">
-                    <button type="button" class="faq-vraag" aria-expanded="false">Wat zijn de annuleringsvoorwaarden? <span
-                            class="faq-icon">+</span></button>
+                    <button type="button" class="faq-vraag" aria-expanded="false">Wat zijn de annuleringsvoorwaarden?
+                        <span class="faq-icon">+</span></button>
                     <div class="faq-antwoord">U kunt uw boeking <strong>tot 30 dagen voor aankomst kosteloos
                             annuleren</strong>. Bij annulering binnen de 30 dagen worden de reeds betaalde kosten niet
                         teruggestort.</div>
@@ -776,6 +954,116 @@
             carousel.addEventListener('mouseenter', stop);
             carousel.addEventListener('mouseleave', start);
 
+            start();
+        }());
+
+        /* ── Beoordelingen carousel ──────────────────────────── */
+        (function () {
+            var carousel = document.querySelector('.beoordeling-carousel');
+            if (!carousel) return;
+            var track = carousel.querySelector('.beoordeling-track');
+            var items = Array.prototype.slice.call(carousel.querySelectorAll('.beoordeling-item'));
+            var dotsWrap = carousel.querySelector('.beoordeling-dots');
+            var prevBtn = carousel.querySelector('.beoordeling-nav--prev');
+            var nextBtn = carousel.querySelector('.beoordeling-nav--next');
+            var current = 0;
+            var timer = null;
+            var dots = [];
+
+            function perView() {
+                if (window.innerWidth <= 639) return 1;
+                if (window.innerWidth <= 991) return 2;
+                return 3;
+            }
+
+            function maxIndex() {
+                return Math.max(0, items.length - perView());
+            }
+
+            function buildDots() {
+                var count = maxIndex() + 1;
+                dotsWrap.innerHTML = '';
+                dots = [];
+                for (var i = 0; i < count; i++) {
+                    var btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'beoordeling-dot' + (i === current ? ' active' : '');
+                    btn.setAttribute('aria-label', 'Beoordelingengroep ' + (i + 1));
+                    (function (idx) {
+                        btn.addEventListener('click', function () {
+                            goTo(idx);
+                            reset();
+                        });
+                    }(i));
+                    dotsWrap.appendChild(btn);
+                    dots.push(btn);
+                }
+            }
+
+            function update() {
+                var max = maxIndex();
+                if (current > max) current = 0;
+                if (current < 0) current = max;
+                var gap = 24;
+                var step = items[0] ? items[0].getBoundingClientRect().width + gap : 0;
+                track.style.transform = 'translateX(-' + (current * step) + 'px)';
+                dots.forEach(function (dot, i) {
+                    dot.classList.toggle('active', i === current);
+                });
+            }
+
+            function goTo(idx) {
+                var max = maxIndex();
+                if (idx > max) current = 0;
+                else if (idx < 0) current = max;
+                else current = idx;
+                update();
+            }
+
+            function start() {
+                stop();
+                timer = setInterval(function () { goTo(current + 1); }, 3500);
+            }
+
+            function stop() {
+                if (timer) { clearInterval(timer); timer = null; }
+            }
+
+            function reset() {
+                stop();
+                start();
+            }
+
+            prevBtn.addEventListener('click', function () { goTo(current - 1); reset(); });
+            nextBtn.addEventListener('click', function () { goTo(current + 1); reset(); });
+            carousel.addEventListener('mouseenter', stop);
+            carousel.addEventListener('mouseleave', start);
+            carousel.addEventListener('focusin', stop);
+            carousel.addEventListener('focusout', start);
+
+            var touchStartX = 0;
+            track.addEventListener('touchstart', function (e) {
+                touchStartX = e.touches[0].clientX;
+                stop();
+            }, { passive: true });
+            track.addEventListener('touchend', function (e) {
+                var diff = touchStartX - e.changedTouches[0].clientX;
+                if (Math.abs(diff) > 40) goTo(diff > 0 ? current + 1 : current - 1);
+                start();
+            }, { passive: true });
+
+            var lastPV = perView();
+            window.addEventListener('resize', function () {
+                var pv = perView();
+                if (pv !== lastPV) {
+                    lastPV = pv;
+                    buildDots();
+                }
+                update();
+            });
+
+            buildDots();
+            update();
             start();
         }());
     </script>
